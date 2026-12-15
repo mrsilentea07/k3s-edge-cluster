@@ -1,0 +1,15 @@
+#cloud-config
+hostname: edge-srv1
+manage_etc_hosts: true
+timezone: Europe/Athens
+users:
+  - name: pi
+    groups: [sudo, adm, video, plugdev, netdev]
+    shell: /bin/bash
+    sudo: ALL=(ALL) NOPASSWD:ALL
+    lock_passwd: true
+    ssh_authorized_keys:
+      - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFMV01NqbuPJTLY8jryTMY8ur0+e4n/0n7Ki8ObrKQFr mrsilentea@mrsilentea-ROG-Strix-G513RC-G513RC
+ssh_pwauth: false
+runcmd:
+  - [systemctl, enable, --now, ssh]

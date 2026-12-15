@@ -1,0 +1,16 @@
+# Αντέγραψέ το ως network-config και βάλε τα δικά σου στοιχεία.
+# Το network-config αγνοείται από το git, γιατί περιέχει τον κωδικό.
+network:
+  version: 2
+  ethernets:
+    eth0:
+      dhcp4: true
+      optional: true
+  wifis:
+    wlan0:
+      dhcp4: true
+      optional: true
+      regulatory-domain: GR
+      access-points:
+        "YOUR_SSID":
+          password: "YOUR_WIFI_PASSWORD"

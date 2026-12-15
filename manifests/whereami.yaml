@@ -1,0 +1,43 @@
+# Τυπώνει κάθε 2 s σε ποιον κόμβο τρέχει και έναν μετρητή.
+# Ο μετρητής ξεκινά από 0 μετά από κάθε μετακίνηση.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: whereami
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: whereami }
+  template:
+    metadata:
+      labels: { app: whereami }
+    spec:
+      # failover μετά από 30 s αντί για τα προεπιλεγμένα 300 s
+      tolerations:
+        - key: node.kubernetes.io/unreachable
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+        - key: node.kubernetes.io/not-ready
+          operator: Exists
+          effect: NoExecute
+          tolerationSeconds: 30
+      containers:
+        - name: app
+          image: busybox:1.36
+          env:
+            - name: NODE_NAME
+              valueFrom: { fieldRef: { fieldPath: spec.nodeName } }
+          command:
+            - sh
+            - -c
+            - |
+              i=0
+              while true; do
+                echo "$(date +%T) node=$NODE_NAME count=$i"
+                i=$((i+1))
+                sleep 2
+              done
+          resources:
+            requests: { cpu: 10m, memory: 8Mi }
+            limits: { cpu: 100m, memory: 32Mi }

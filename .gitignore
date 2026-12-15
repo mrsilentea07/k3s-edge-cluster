@@ -1,0 +1,20 @@
+# Περιέχουν τον κωδικό του Wi-Fi (πρότυπο: network-config.example)
+network-config
+router-label*
+
+# Πρωτότυπες φωτογραφίες: μεγάλες, με serial numbers και MAC.
+# Οι καθαρισμένες εκδοχές είναι στο docs/images/
+/photos/
+
+# Μυστικά του K3s και κλειδιά
+*.env
+k3s.yaml
+edge-config
+node-token
+id_ed25519
+*.key
+*.pem
+
+# Images λειτουργικού
+*.img
+*.img.xz

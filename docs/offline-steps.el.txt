@@ -1,0 +1,27 @@
+ΒΗΜΑΤΑ ΧΩΡΙΣ INTERNET (edge-srv1)
+Προϋπόθεση: το network-config είναι στην κάρτα και η κάρτα έχει αφαιρεθεί με ασφάλεια.
+
+1. Router στο ρεύμα. Περίμενε 2 λεπτά.
+2. Laptop με καλώδιο στη LAN1 του router (σύνδεση router-lan). Το Wi-Fi του router λέγεται ReMeDeS.
+3. Κάρτα στο Raspberry Pi 3 B+ (κάτω πλευρά, επαφές προς την πλακέτα).
+4. Ρεύμα στο Pi (micro-USB, 5.1V / 2.5A). Περίμενε 5 λεπτά. Μην το βγάλεις από το ρεύμα.
+   Κόκκινο LED σταθερό = ρεύμα εντάξει. Πράσινο που τρεμοπαίζει = διαβάζει την κάρτα.
+5. ping -c 3 edge-srv1.local
+6. ssh pi@edge-srv1.local
+   Στην ερώτηση γράψε: yes
+   Αν δεις  pi@edge-srv1:~ $  πέτυχε. Γράψε: exit
+7. ~/Desktop/cluster_auth/scripts/check-pi.sh
+8. Γύρνα στο κανονικό Wi-Fi και γράψε στον Claude.
+
+ΑΝ ΤΟ PING ΔΕΝ ΒΡΙΣΚΕΙ ΤΟ PI
+- Περίμενε άλλα 3 λεπτά και ξαναδοκίμασε.
+- Άνοιξε στον browser http://tplinkmodem.net και βρες στη λίστα συσκευών
+  (DHCP clients) το edge-srv1. Βάλε την IP του στη θέση του edge-srv1.local:
+    ssh pi@IP
+    ~/Desktop/cluster_auth/scripts/check-pi.sh IP
+- Αν δεν υπάρχει στη λίστα: σύνδεσε το Pi στο router με καλώδιο Ethernet
+  (θύρα LAN1, LAN2 ή LAN3), περίμενε 1 λεπτό και ξαναδοκίμασε.
+
+ΓΙΑ ΝΑ ΣΒΗΣΕΙΣ ΤΟ PI
+    ssh pi@edge-srv1.local sudo shutdown -h now
+Περίμενε να σταματήσει το πράσινο LED και μετά βγάλε το ρεύμα.
