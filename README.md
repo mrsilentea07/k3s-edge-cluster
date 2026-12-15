@@ -37,8 +37,8 @@ Each board has only 1 GB of RAM, and that shapes the design:
 
 | Board | Role | State |
 |---|---|---|
-| Raspberry Pi 3 Model B+ | `edge-srv1`, K3s server | Running, SSH works |
-| Raspberry Pi 3 Model B | `edge-ag1`, K3s agent | Waiting for a microSD card |
+| Raspberry Pi 3 Model B+ | Planned for `edge-srv1`, K3s server | Not booted yet |
+| Raspberry Pi 3 Model B | Planned for `edge-ag1`, K3s agent | Currently runs the `edge-srv1` card, SSH works |
 | Intel NUC7i5BNH (amd64) | Candidate server | RAM and disk not checked yet |
 | NVIDIA Jetson TK1 (32-bit armv7) | None planned | Unlikely to run a current K3s |
 
@@ -52,7 +52,8 @@ Each board has only 1 GB of RAM, and that shapes the design:
 - [x] Flash Raspberry Pi OS Lite and configure the first boot with cloud-init
 - [x] Enable the memory cgroup that K3s needs
 - [x] Connect `edge-srv1` to the Wi-Fi, with key-only SSH
-- [ ] Fix the power supply of `edge-srv1` and give it a static IP
+- [x] Give `edge-srv1` a static IP
+- [ ] Fix the power supply of `edge-srv1`
 - [ ] Prepare `edge-ag1`
 - [ ] Install K3s v1.36.7+k3s1 on both nodes
 - [ ] Run the migration demos and measure the times
