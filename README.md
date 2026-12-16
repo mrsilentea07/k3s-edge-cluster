@@ -6,40 +6,42 @@ move workloads between nodes, and recover when a node fails.
 
 *[Ελληνικά → `README.el.md`](README.el.md)*
 
-> **Status, 15 Dec 2026: work in progress.** The first node boots, joins the Wi-Fi and accepts SSH.
-> K3s is not installed yet, so there are no migration results so far.
+> **Status, 16 Dec 2026: work in progress.** The K3s server runs on the Intel NUC and is `Ready`.
+> The Raspberry Pi worker is prepared but has not joined yet, so there are no migration results so far.
 
-![First boot of edge-srv1, with cloud-init finished](docs/images/edge-srv1-first-boot.jpg)
+![Hardware check on the Intel NUC before installing K3s](<2026-12-16 K3s master και worker/πηγή/nuc-hw.jpg>)
 
 ## Target architecture
 
 ```mermaid
 flowchart TB
     laptop["Laptop<br/>kubectl, ssh"]
-    router(["Wi-Fi router, 2.4 GHz<br/>192.168.1.0/24"])
+    router(["Router, no internet<br/>192.168.1.0/24"])
     subgraph cluster["K3s cluster"]
-        srv["edge-srv1<br/>Raspberry Pi 3 B+<br/>K3s server + workloads"]
-        ag["edge-ag1<br/>Raspberry Pi 3 B<br/>K3s agent"]
+        srv["edge-srv1<br/>Intel NUC, amd64<br/>192.168.1.11<br/>K3s server + workloads"]
+        ag["edge-ag1<br/>Raspberry Pi 3 B, arm64<br/>192.168.1.12<br/>K3s agent"]
         srv <-. "Flannel VXLAN" .-> ag
     end
-    laptop --- router
-    router --- srv
-    router --- ag
+    laptop ---|cable| router
+    router ---|cable| srv
+    router -.-|Wi-Fi| ag
 ```
 
-Each board has only 1 GB of RAM, and that shapes the design:
+The first plan had a Raspberry Pi 3 B+ as the server. The server writes the cluster state to disk often,
+so on 16 Dec the role moved to the NUC, which has 8 GB of RAM and an SSD.
 
 - The server keeps its state in **SQLite instead of etcd**, and Traefik is disabled.
-- Every workload has **memory and CPU limits**.
-- The OS is **64-bit and has no desktop** (Raspberry Pi OS Lite, Debian 13), so arm64 images run.
+- The worker has only 1 GB of RAM, so every workload has **memory and CPU limits**.
+- The cluster **mixes amd64 and arm64**, so an image must support the architecture of its node.
+- The router has no internet, so K3s is installed **offline (air-gapped)** with files from the laptop.
 
 ## Hardware
 
 | Board | Role | State |
 |---|---|---|
-| Raspberry Pi 3 Model B+ | Planned for `edge-srv1`, K3s server | Not booted yet |
-| Raspberry Pi 3 Model B | Planned for `edge-ag1`, K3s agent | Currently runs the `edge-srv1` card, SSH works |
-| Intel NUC7i5BNH (amd64) | Candidate server | RAM and disk not checked yet |
+| Intel NUC7i5BNH (amd64, 8 GB RAM, 120 GB SSD) | `edge-srv1`, K3s server | K3s v1.36.7+k3s1, `Ready` |
+| Raspberry Pi 3 Model B (arm64, 1 GB RAM) | `edge-ag1`, K3s agent | Files and token in place, agent not installed yet |
+| Raspberry Pi 3 Model B+ | None yet, possible second agent | Not booted yet, needs a microSD card |
 | NVIDIA Jetson TK1 (32-bit armv7) | None planned | Unlikely to run a current K3s |
 
 <p>
@@ -51,30 +53,45 @@ Each board has only 1 GB of RAM, and that shapes the design:
 
 - [x] Flash Raspberry Pi OS Lite and configure the first boot with cloud-init
 - [x] Enable the memory cgroup that K3s needs
-- [x] Connect `edge-srv1` to the Wi-Fi, with key-only SSH
-- [x] Give `edge-srv1` a static IP
-- [ ] Fix the power supply of `edge-srv1`
-- [ ] Prepare `edge-ag1`
-- [ ] Install K3s v1.36.7+k3s1 on both nodes
+- [x] Connect the Raspberry Pi to the Wi-Fi, with key-only SSH and a static IP
+- [x] Move the server role to the NUC, and rename the Pi to `edge-ag1`
+- [x] Install the K3s v1.36.7+k3s1 server on `edge-srv1`, offline
+- [x] Prepare `edge-ag1`: K3s binary, images, clock and join token
+- [ ] Join `edge-ag1` to the cluster as an agent
 - [ ] Run the migration demos and measure the times
 - [ ] Add more boards, then high availability with kube-vip
 - [ ] Study stateful migration (external state, CRIU checkpoint/restore)
 
-**Measured on `edge-srv1`** ([log](nodes/edge-srv1/logs/wifi-log.txt)): `aarch64`, 904 MiB of RAM with
-750 MiB available, memory cgroup active, and `throttled=0x50000`. That last value means the board has had
-undervoltage and throttling since boot, so it needs a better power supply or cable before K3s.
+**Measured on 16 Dec:** the server was `Ready` with CoreDNS, the local-path provisioner and metrics-server
+running. The Pi had 817 MB of its 954 MB of RAM available and reported `throttled=0x0`. The day before it had
+reported `0x50000` (undervoltage, [log](nodes/edge-srv1/logs/wifi-log.txt)), so its power supply needs watching.
 
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | [`docs/`](docs/) | Guide, progress report and offline steps (in Greek), and photos |
-| [`nodes/`](nodes/) | Boot configuration and logs of each node |
+| [`2026-12-16 K3s master και worker/`](<2026-12-16 K3s master και worker/>) | Beginner's guide to the whole setup (Greek PDF and its source) |
+| [`offline/`](offline/) | Script that installed the server offline, and the official K3s checksums |
+| [`nodes/`](nodes/) | Boot configuration and logs. `edge-srv1/` is from 15 Dec, when the Pi had that name |
 | [`scripts/`](scripts/) | Scripts that run on the laptop |
 | [`manifests/`](manifests/) | Kubernetes manifests for the demos, not run on the cluster yet |
 | [`CLAUDE.md`](CLAUDE.md) | Full project context and conventions, also used by Claude Code |
 
-## Preparing a node
+## Installing K3s offline
+
+The [16 Dec guide](<2026-12-16 K3s master και worker/Οδηγός K3s από το μηδέν.pdf>) explains every command.
+In short:
+
+1. On the laptop, download the K3s binary, the airgap images and `install.sh` for each architecture, and
+   check them with the `sha256sum` files in [`offline/`](offline/). They are too large for this repo.
+2. Serve them on the local network with `python3 -m http.server`.
+3. On the NUC, run [`setup.sh`](offline/master/setup.sh) with `sudo`. It checks the machine and the files,
+   installs an SSH server and then the K3s server. It also needs four Ubuntu `.deb` packages in `master/ssh/`.
+   The IPs, the hostname and the **SSH public key in it are specific to this lab**, so replace them.
+4. On the Pi, set the clock, then run `install.sh agent` with the server URL and the token (not done yet).
+
+## Preparing a Raspberry Pi
 
 1. Flash Raspberry Pi OS Lite (64-bit) to the card. The [guide](docs/k3s-guide.el.pdf) has every step.
 2. In `nodes/edge-srv1/user-data`, replace the SSH public key **with your own**, and set the hostname.
@@ -87,12 +104,12 @@ undervoltage and throttling since boot, so it needs a better power supply or cab
    the one in this repo: its `PARTUUID` belongs to one specific image. The file must stay **one line**.
 6. Boot the Pi, wait a few minutes, and check it:
    ```bash
-   ssh pi@edge-srv1.local
-   ./scripts/check-pi.sh            # or: ./scripts/check-pi.sh <IP>
+   ssh pi@<IP>
+   ./scripts/check-pi.sh <IP>
    ```
 
 `scripts/fix-pi-wifi.sh [IP]` changes the Wi-Fi of a Pi that is reachable over Ethernet. It asks for the
-password without showing it or saving it in the repo. The network names in it are specific to this lab.
+password without showing it or saving it in the repo. It also **removes a static IP**, because it recreates the connection. The network names in it are specific to this lab.
 
 ## Planned demos
 
