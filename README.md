@@ -15,7 +15,7 @@ move workloads between nodes, and recover when a node fails.
 
 ```mermaid
 flowchart TB
-    laptop["Laptop<br/>kubectl, ssh"]
+    laptop["Laptop<br/>kubectl, ssh, Ansible"]
     router(["Router, no internet<br/>192.168.1.0/24"])
     subgraph cluster["K3s cluster"]
         srv["edge-srv1<br/>Intel NUC, amd64<br/>192.168.1.11<br/>K3s server + workloads"]
@@ -57,6 +57,8 @@ so on 16 Dec the role moved to the NUC, which has 8 GB of RAM and an SSD.
 - [x] Move the server role to the NUC, and rename the Pi to `edge-ag1`
 - [x] Install the K3s v1.36.7+k3s1 server on `edge-srv1`, offline
 - [x] Prepare `edge-ag1`: K3s binary, images, clock and join token
+- [x] Write the Ansible inventory
+- [ ] Manage the nodes with Ansible playbooks
 - [ ] Join `edge-ag1` to the cluster as an agent
 - [ ] Run the migration demos and measure the times
 - [ ] Add more boards, then high availability with kube-vip
@@ -74,6 +76,7 @@ reported `0x50000` (undervoltage, [log](nodes/edge-srv1/logs/wifi-log.txt)), so 
 | [`2026-12-16 K3s master και worker/`](<2026-12-16 K3s master και worker/>) | Beginner's guide to the whole setup (Greek PDF and its source) |
 | [`offline/`](offline/) | Script that installed the server offline, and the official K3s checksums |
 | [`nodes/`](nodes/) | Boot configuration and logs. `edge-srv1/` is from 15 Dec, when the Pi had that name |
+| [`ansible/`](ansible/) | Ansible inventory of the laptop and the two nodes. No playbooks yet |
 | [`scripts/`](scripts/) | Scripts that run on the laptop |
 | [`manifests/`](manifests/) | Kubernetes manifests for the demos, not run on the cluster yet |
 | [`CLAUDE.md`](CLAUDE.md) | Full project context and conventions, also used by Claude Code |

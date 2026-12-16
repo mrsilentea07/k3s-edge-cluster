@@ -1,0 +1,10 @@
+[practice]
+laptop ansible_connection=local
+
+[master]
+edge-srv1 ansible_host=192.168.1.11 ansible_user=issel
+
+[workers]
+edge-ag1 ansible_host=192.168.1.12  ansible_user=pi
+
+
