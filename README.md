@@ -79,7 +79,6 @@ reported `0x50000` (undervoltage, [log](nodes/edge-srv1/logs/wifi-log.txt)), so 
 | [`ansible/`](ansible/) | Ansible inventory of the laptop and the two nodes. No playbooks yet |
 | [`scripts/`](scripts/) | Scripts that run on the laptop |
 | [`manifests/`](manifests/) | Kubernetes manifests for the demos, not run on the cluster yet |
-| [`CLAUDE.md`](CLAUDE.md) | Full project context and conventions, also used by Claude Code |
 
 ## Installing K3s offline
 
