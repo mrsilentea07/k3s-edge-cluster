@@ -6,8 +6,9 @@ move workloads between nodes, and recover when a node fails.
 
 *[Ελληνικά → `README.el.md`](README.el.md)*
 
-> **Status, 16 Dec 2026: work in progress.** The K3s server runs on the Intel NUC and is `Ready`.
-> The Raspberry Pi worker is prepared but has not joined yet, so there are no migration results so far.
+> **Status, 17 Dec 2026: work in progress.** The cluster has two `Ready` nodes: the Intel NUC (server) and a
+> Raspberry Pi 3 B (worker). A second Pi, `edge-ag2`, is booted and managed with Ansible, but **has not joined
+> the cluster yet**. No workloads have run so far, so there are no migration results.
 
 ![Hardware check on the Intel NUC before installing K3s](<2026-12-16 K3s master και worker/πηγή/nuc-hw.jpg>)
 
@@ -22,16 +23,18 @@ flowchart TB
         ag["edge-ag1<br/>Raspberry Pi 3 B, arm64<br/>192.168.1.12<br/>K3s agent"]
         srv <-. "Flannel VXLAN" .-> ag
     end
+    ag2["edge-ag2 (not in the cluster yet)<br/>Raspberry Pi 3 B+, arm64<br/>planned IP 192.168.1.13"]
     laptop ---|cable| router
     router ---|cable| srv
     router -.-|Wi-Fi| ag
+    router ---|cable| ag2
 ```
 
 The first plan had a Raspberry Pi 3 B+ as the server. The server writes the cluster state to disk often,
 so on 16 Dec the role moved to the NUC, which has 8 GB of RAM and an SSD.
 
 - The server keeps its state in **SQLite instead of etcd**, and Traefik is disabled.
-- The worker has only 1 GB of RAM, so every workload has **memory and CPU limits**.
+- Each Raspberry Pi has only 1 GB of RAM, so every workload has **memory and CPU limits**.
 - The cluster **mixes amd64 and arm64**, so an image must support the architecture of its node.
 - The router has no internet, so K3s is installed **offline (air-gapped)** with files from the laptop.
 
@@ -40,8 +43,8 @@ so on 16 Dec the role moved to the NUC, which has 8 GB of RAM and an SSD.
 | Board | Role | State |
 |---|---|---|
 | Intel NUC7i5BNH (amd64, 8 GB RAM, 120 GB SSD) | `edge-srv1`, K3s server | K3s v1.36.7+k3s1, `Ready` |
-| Raspberry Pi 3 Model B (arm64, 1 GB RAM) | `edge-ag1`, K3s agent | Files and token in place, agent not installed yet |
-| Raspberry Pi 3 Model B+ | None yet, possible second agent | Not booted yet, needs a microSD card |
+| Raspberry Pi 3 Model B (arm64, 1 GB RAM) | `edge-ag1`, K3s agent | K3s v1.36.7+k3s1, joined on 17 Dec, `Ready` |
+| Raspberry Pi 3 Model B+ (arm64, 1 GB RAM) | `edge-ag2`, planned second K3s agent | Booted, answers Ansible over Ethernet. Not in the cluster yet, needs better cooling |
 | NVIDIA Jetson TK1 (32-bit armv7) | None planned | Unlikely to run a current K3s |
 
 <p>
@@ -58,8 +61,11 @@ so on 16 Dec the role moved to the NUC, which has 8 GB of RAM and an SSD.
 - [x] Install the K3s v1.36.7+k3s1 server on `edge-srv1`, offline
 - [x] Prepare `edge-ag1`: K3s binary, images, clock and join token
 - [x] Write the Ansible inventory
+- [x] Join `edge-ag1` to the cluster as an agent, and label the nodes
+- [x] Set up `kubectl` on the laptop
+- [x] Boot `edge-ag2` and add it to the Ansible inventory
 - [ ] Manage the nodes with Ansible playbooks
-- [ ] Join `edge-ag1` to the cluster as an agent
+- [ ] Cool `edge-ag2`, give it a static IP and join it to the cluster
 - [ ] Run the migration demos and measure the times
 - [ ] Add more boards, then high availability with kube-vip
 - [ ] Study stateful migration (external state, CRIU checkpoint/restore)
@@ -68,15 +74,18 @@ so on 16 Dec the role moved to the NUC, which has 8 GB of RAM and an SSD.
 running. The Pi had 817 MB of its 954 MB of RAM available and reported `throttled=0x0`. The day before it had
 reported `0x50000` (undervoltage, [log](nodes/edge-srv1/logs/wifi-log.txt)), so its power supply needs watching.
 
+**Measured on 17 Dec:** `edge-ag2` was at 74.1 °C while idle, against 54.8 °C on `edge-ag1`, which was running K3s.
+
 ## Repository layout
 
 | Path | Contents |
 |---|---|
 | [`docs/`](docs/) | Guide, progress report and offline steps (in Greek), and photos |
 | [`2026-12-16 K3s master και worker/`](<2026-12-16 K3s master και worker/>) | Beginner's guide to the whole setup (Greek PDF and its source) |
+| [`2026-12-17 Worker και kubectl/`](<2026-12-17 Worker και kubectl/>) | Joining the worker, `kubectl`, and adding `edge-ag2` with Ansible (Greek PDFs and their source) |
 | [`offline/`](offline/) | Script that installed the server offline, and the official K3s checksums |
 | [`nodes/`](nodes/) | Boot configuration and logs. `edge-srv1/` is from 15 Dec, when the Pi had that name |
-| [`ansible/`](ansible/) | Ansible inventory of the laptop and the two nodes. No playbooks yet |
+| [`ansible/`](ansible/) | Ansible inventory of the laptop and the three machines, and a first test playbook |
 | [`scripts/`](scripts/) | Scripts that run on the laptop |
 | [`manifests/`](manifests/) | Kubernetes manifests for the demos, not run on the cluster yet |
 
@@ -91,7 +100,7 @@ In short:
 3. On the NUC, run [`setup.sh`](offline/master/setup.sh) with `sudo`. It checks the machine and the files,
    installs an SSH server and then the K3s server. It also needs four Ubuntu `.deb` packages in `master/ssh/`.
    The IPs, the hostname and the **SSH public key in it are specific to this lab**, so replace them.
-4. On the Pi, set the clock, then run `install.sh agent` with the server URL and the token (not done yet).
+4. On the Pi, set the clock, then run `install.sh agent` with the server URL and the token.
 
 ## Preparing a Raspberry Pi
 
