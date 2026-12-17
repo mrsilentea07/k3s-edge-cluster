@@ -1,0 +1,30 @@
+@page{size:A4;margin:17mm 16mm 18mm;@bottom-left{content:"K3s cluster · 17 Δεκεμβρίου 2026";font:7.5pt "DejaVu Sans";color:#667}@bottom-right{content:counter(page) " / " counter(pages);font:7.5pt "DejaVu Sans";color:#667}}
+@page :first{@bottom-left{content:""}@bottom-right{content:""}}
+body{font:9.2pt/1.55 "DejaVu Sans";color:#1d2733}
+h1{font-size:19pt;color:#17406d;break-before:page;margin:0 0 4mm;padding-bottom:2mm;border-bottom:2pt solid #17406d;line-height:1.25}
+h2{font-size:13.5pt;color:#17406d;margin:6mm 0 2mm;padding-bottom:1mm;border-bottom:.6pt solid #b9cbe0;break-after:avoid;line-height:1.3}
+h3{font-size:10.6pt;color:#17406d;margin:5mm 0 1.5mm;break-after:avoid}
+p{margin:0 0 2.4mm;orphans:3;widows:3} ul,ol{margin:0 0 3mm;padding-left:6mm} li{margin-bottom:1mm}
+code{font:8.2pt "DejaVu Sans Mono";background:#edf1f6;padding:.2pt 2pt;border-radius:2pt}
+h2 code,h3 code{font-size:.9em}
+pre{background:#edf1f6;border-left:3pt solid #17406d;padding:2.6mm 3mm;margin:0 0 3mm;white-space:pre-wrap;break-inside:avoid;line-height:1.5}
+pre code{background:none;padding:0;font-size:7.7pt}
+pre.out{background:#262b33;color:#e8edf2;border-left-color:#7c8896} pre.out code{font-size:7.1pt}
+pre.long{break-inside:auto} pre.long code{font-size:6.8pt}
+table{width:100%;border-collapse:collapse;margin:0 0 4mm;font-size:8.5pt}
+th{background:#17406d;color:#fff;text-align:left;padding:1.7mm 2.2mm} td{border:.5pt solid #b9c4d0;padding:1.5mm 2.2mm;vertical-align:top} tr{break-inside:avoid} thead{display:table-header-group}
+td code{font-size:7.6pt}
+.where{margin:2.5mm 0 1.3mm;break-after:avoid}
+.tag{color:#fff;font-weight:bold;font-size:6.8pt;padding:1pt 4.5pt;border-radius:2.5pt;margin-right:1.5mm}
+.lap{background:#b36b00}.rpi{background:#1f6f43}.nuc{background:#17406d}
+.ok,.todo{font-size:7.2pt;font-weight:bold;padding:.8pt 4pt;border-radius:2.5pt;white-space:nowrap}.ok{background:#d9efe1;color:#175c36}.todo{background:#fde9c8;color:#8a5200}
+.admonition{border-left:3pt solid;padding:2.2mm 3mm;margin:0 0 3.2mm;break-inside:avoid}.admonition p{margin:0 0 1mm}.admonition p:last-child{margin:0}
+.admonition-title{font-weight:bold}
+.problem{background:#fdf4e6;border-color:#c77700}.danger{background:#fdecec;border-color:#b42318}.idea{background:#e9f4ee;border-color:#1f6f43}.note{background:#eef3f9;border-color:#5b7fa8}
+figure{margin:2mm 0 2.5mm;break-inside:avoid;text-align:center} figcaption{font-size:7.8pt;color:#5b6673;margin-top:1mm} figure img{max-width:100%;max-height:105mm}
+.cover{padding-top:8mm} .cover .big{font-size:29pt;font-weight:bold;color:#17406d;line-height:1.2;margin-bottom:5mm} .cover .sub{font-size:12pt;color:#445;margin-bottom:12mm}
+.toc ul{list-style:none;padding-left:0;margin:0}.toc ul ul{padding-left:6mm}.toc>ul>li>a{font-weight:bold;color:#17406d}.toc>ul>li{margin-top:2.5mm}.toc li{margin-bottom:.6mm}
+.toc a{color:#1d2733;text-decoration:none}.toc a::after{content:leader(".") target-counter(attr(href),page);font-weight:normal;color:#667}
+a{color:#17406d}
+h1.nt{bookmark-level:none}
+th code{background:none;color:#fff;padding:0}

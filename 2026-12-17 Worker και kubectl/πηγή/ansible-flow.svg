@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1060" height="340" viewBox="0 0 1060 340"><rect width="1060" height="340" fill="#fff"/><rect x="20" y="20" width="320" height="300" rx="10" fill="#fff8ec" stroke="#b36a00" stroke-width="2"/>
+<text x="180.0" y="46" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#b36a00" font-weight="bold" text-anchor="middle">Laptop: εδώ τρέχει το Ansible</text>
+<rect x="45" y="65" width="270" height="70" rx="10" fill="#fff" stroke="#5b6673" stroke-width="2"/>
+<text x="180.0" y="91" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#5b6673" font-weight="bold" text-anchor="middle">inventory</text>
+<text x="180.0" y="115" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">ποια μηχανήματα, ποιος χρήστης</text>
+<rect x="45" y="145" width="270" height="70" rx="10" fill="#fff" stroke="#5b6673" stroke-width="2"/>
+<text x="180.0" y="171" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#5b6673" font-weight="bold" text-anchor="middle">playbook (YAML)</text>
+<text x="180.0" y="195" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">ποιες εργασίες, με ποια σειρά</text>
+<rect x="45" y="225" width="270" height="80" rx="10" fill="#fff" stroke="#5b6673" stroke-width="2"/>
+<text x="180.0" y="251" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#5b6673" font-weight="bold" text-anchor="middle">module</text>
+<text x="180.0" y="275" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">το μικρό πρόγραμμα Python</text>
+<text x="180.0" y="296" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">που κάνει την εργασία</text>
+<rect x="720" y="20" width="320" height="300" rx="10" fill="#eff8f2" stroke="#1f6f43" stroke-width="2"/>
+<text x="880.0" y="46" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#1f6f43" font-weight="bold" text-anchor="middle">Κόμβος: π.χ. edge-ag2</text>
+<rect x="745" y="65" width="270" height="70" rx="10" fill="#fff" stroke="#5b6673" stroke-width="2"/>
+<text x="880.0" y="91" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#5b6673" font-weight="bold" text-anchor="middle">SSH server</text>
+<text x="880.0" y="115" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">δέχεται το κλειδί του laptop</text>
+<rect x="745" y="145" width="270" height="70" rx="10" fill="#fff" stroke="#5b6673" stroke-width="2"/>
+<text x="880.0" y="171" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#5b6673" font-weight="bold" text-anchor="middle">Python 3</text>
+<text x="880.0" y="195" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">εκτελεί το module</text>
+<rect x="745" y="225" width="270" height="80" rx="10" fill="#fff" stroke="#5b6673" stroke-width="2"/>
+<text x="880.0" y="251" font-family="DejaVu Sans, sans-serif" font-size="16" fill="#5b6673" font-weight="bold" text-anchor="middle">Αποτέλεσμα</text>
+<text x="880.0" y="275" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">ok, changed ή failed</text>
+<text x="880.0" y="296" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1d2733" font-weight="normal" text-anchor="middle">το module σβήνεται</text>
+<polyline points="340,100 718,100" fill="none" stroke="#17406d" stroke-width="2.5"/>
+<polygon points="720,100 708,94 708,106" fill="#17406d"/>
+<text x="530" y="88" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17406d" font-weight="bold" text-anchor="middle">1. σύνδεση SSH με κλειδί</text>
+<polyline points="340,180 718,180" fill="none" stroke="#17406d" stroke-width="2.5"/>
+<polygon points="720,180 708,174 708,186" fill="#17406d"/>
+<text x="530" y="168" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#17406d" font-weight="bold" text-anchor="middle">2. στέλνει το module και το τρέχει</text>
+<polyline points="342,265 720,265" fill="none" stroke="#1f6f43" stroke-width="2.5"/>
+<polygon points="340,265 352,259 352,271" fill="#1f6f43"/>
+<text x="530" y="253" font-family="DejaVu Sans, sans-serif" font-size="14" fill="#1f6f43" font-weight="bold" text-anchor="middle">3. επιστρέφει την απάντηση (JSON)</text></svg>

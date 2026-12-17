@@ -1,0 +1,6 @@
+- name: first playbook
+  hosts: practice
+  tasks:
+     - name: check connection
+       ansible.builtin.ping:
+
